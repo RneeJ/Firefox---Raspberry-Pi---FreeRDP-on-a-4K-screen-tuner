@@ -2,23 +2,23 @@
 
 A lightweight, web-based Python utility and CSS customization setup designed to fix Firefox display corruption and UI scaling issues when running a **Raspberry Pi 5** at **4K resolution (3840x2160)** over **FreeRDP / xrdp**.
 
-This would probably also adres display issues on : 
-• Remmina. A popular multiprotocol remote desktop client for Linux that uses libfreerdp via its RDP plugin.
-• GNOME Connections. The default, lightweight remote desktop app for the GNOME desktop environment.
-• KRDC. The official remote desktop client for the KDE Plasma desktop environment.
-• Thincast Remote Desktop Client. A commercial, cross-platform RDP client built directly on top of the FreeRDP library.
-• Vinagre. A legacy remote desktop viewer for GNOME.
-• Apache Guacamole. A clientless remote desktop gateway that streams RDP, VNC, and SSH sessions to a web browser, relying on libfreerdp to translate RDP traffic.
-• Omnissa Horizon Client (formerly VMware Horizon). Uses FreeRDP on Linux to establish RDP connections to virtual desktops and published applications.
-• Royal TSX / Royal Apps. Uses community-maintained FreeRDP plugins to power RDP connections on non-Windows platforms.
-• Weston (and WSLg). The reference Wayland compositor uses FreeRDP in its rdp-backend to render Linux GUI apps over RDP—most notably powering Windows Subsystem for Linux GUI (WSLg).
-• LightDM. Supports remote RDP login sessions using the lightdm-remote-session-freerdp module.
+This would probably also adres Firefox display issues on : 
+- Remmina. A popular multiprotocol remote desktop client for Linux that uses libfreerdp via its RDP plugin.
+- GNOME Connections. The default, lightweight remote desktop app for the GNOME desktop environment.
+- KRDC. The official remote desktop client for the KDE Plasma desktop environment.
+- Thincast Remote Desktop Client. A commercial, cross-platform RDP client built directly on top of the FreeRDP library.
+- Vinagre. A legacy remote desktop viewer for GNOME.
+- Apache Guacamole. A clientless remote desktop gateway that streams RDP, VNC, and SSH sessions to a web browser, relying on libfreerdp to translate RDP traffic.
+- Omnissa Horizon Client (formerly VMware Horizon). Uses FreeRDP on Linux to establish RDP connections to virtual desktops and published applications.
+- Royal TSX / Royal Apps. Uses community-maintained FreeRDP plugins to power RDP connections on non-Windows platforms.
+- Weston (and WSLg). The reference Wayland compositor uses FreeRDP in its rdp-backend to render Linux GUI apps over RDP—most notably powering Windows Subsystem for Linux GUI (WSLg).
+- LightDM. Supports remote RDP login sessions using the lightdm-remote-session-freerdp module.
 
 ---
 
 ## Why This Project Exists
-I like to run my Raspberry Pi 5 over RDP. It is smoother and quicker than the Rasp-connect option. 
-As a Firefox user i want to run all of my Firefox instances (Windows/Ubuntu/IOS/Android) nice and kind of the same.
+I like to run my Raspberry Pi 5 over RDP. It is sharper, smoother and much quicker than the Rasp-connect option. 
+As a Firefox user i want to run all of my Firefox instances (on Windows/Ubuntu/IOS/Android) nice and kind of the same.
 But running Firefox on a Raspberry Pi 5 over RDP on a 4 K screen wasn't nice at all.
 
 Running Firefox on a Raspberry Pi 5 over RDP on a 4K display presents two major hurdles:
@@ -54,10 +54,13 @@ echo 'user_pref("layers.acceleration.disabled", true);' >> ~/.mozilla/firefox/*.
    * **`toolkit.legacyUserProfileCustomizations.stylesheets`**: Set to **`true`** (allows `userChrome.css` and `userContent.css` overrides).
 
 ### 4. Recommended FreeRDP Launch Command
-When connecting to your Raspberry Pi 5 from your client machine:
+When connecting from Ubuntu (26.04.1 LTS) to your Raspberry Pi 5 (Debian GNU/Linux 12 (bookworm)) from your client machine this works for me :
 ```bash
-xfreerdp /v:<PI_IP_ADDRESS> /u:<USERNAME> /p:<PASSWORD> /w:3840 /h:2160 /scale:180 /scale-desktop:180 +clipboard /dynamic-resolution
+xfreerdp /v:<PI_IP_ADDRESS> /u:<USERNAME> /p:<PASSWORD> /sec:tls /size:3840x2160 /monitors:1 +clipboard
 ```
+For Dutch users on an international keyboard (€ on 5) add : /kbd:layout:0x00020409,lang:0x00000413
+
+**You also need to install `xrdp` on your Raspberry PI and `freerdp3` on your linux client**
 
 ---
 
@@ -83,7 +86,7 @@ python3 ~/firefox_ui_tuner.py
    * **Tab Preview Flyover Text (`px`)**
    * **Button Tooltips & Status Bar (`px`)**
    * **New Tab Shortcuts & Sponsored Text Scale (`%`)** *(scales top sites without shrinking Recent Activity)*
-3. Click **Opslaan & Herstart Firefox** (Save & Restart Firefox) to write the generated CSS rules and automatically relaunch Firefox.
+3. Click **Opslaan & Herstart Firefox / Save & Restart Firefox** to write the generated CSS rules and automatically relaunch Firefox.
 4. Once satisfied, return to your terminal and press **`Ctrl + C`** to stop the local Python server.
 
 ---
@@ -112,4 +115,4 @@ The tuner automatically manages two stylesheet files inside your Firefox profile
 * **Concept, Testing & Hardware Verification:** Developed and tested on Raspberry Pi 5 (4K FreeRDP environment) by **RneeJ**.
 * **Code Generation, CSS Architecture & Documentation:** Created with **Gemini (Google AI)** — collaborative troubleshooting, Python web tuner backend, and Firefox XUL/Shadow-DOM stylesheet engineering.
 
-* This tool is probably not complete but it works great !
+This tool is probably not complete....
