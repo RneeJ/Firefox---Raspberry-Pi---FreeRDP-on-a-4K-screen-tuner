@@ -18,7 +18,7 @@ This would probably also adres Firefox display issues on :
 
 ## Why This Project Exists
 I like to run my Raspberry Pi 5 over RDP. It is sharper, smoother and much quicker than the Rasp-connect option. 
-As a Firefox user i want to run all of my Firefox instances (on Windows/Ubuntu/IOS/Android) nice and kind of the same.
+As a Firefox user i want to run all of my Firefox instances (on Raspberry/Windows/Ubuntu/IOS/Android) nice and kind of the same.
 But running Firefox on a Raspberry Pi 5 over RDP on a 4 K screen wasn't nice at all.
 
 Running Firefox on a Raspberry Pi 5 over RDP on a 4K display presents two major hurdles:
