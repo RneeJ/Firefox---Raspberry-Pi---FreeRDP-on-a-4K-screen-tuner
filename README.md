@@ -112,7 +112,7 @@ The tuner automatically manages two stylesheet files inside your Firefox profile
 
 ## Credits
 
-* **Concept, Testing & Hardware Verification:** Developed and tested on Raspberry Pi 5 (4K FreeRDP environment) by **RneeJ**.
+* **Concept, Testing & Hardware Verification & Documentation:** Developed and tested on Raspberry Pi 5 (4K FreeRDP environment) by **RneeJ**.
 * **Code Generation, CSS Architecture & Documentation:** Created with **Gemini (Google AI)** — collaborative troubleshooting, Python web tuner backend, and Firefox XUL/Shadow-DOM stylesheet engineering.
 
 This tool is probably not complete....
