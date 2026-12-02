@@ -2,18 +2,32 @@
 
 A lightweight, web-based Python utility and CSS customization setup designed to fix Firefox display corruption and UI scaling issues when running a **Raspberry Pi 5** at **4K resolution (3840x2160)** over **FreeRDP / xrdp**.
 
+This would probably also adres display issues on : 
+• Remmina. A popular multiprotocol remote desktop client for Linux that uses libfreerdp via its RDP plugin.
+• GNOME Connections. The default, lightweight remote desktop app for the GNOME desktop environment.
+• KRDC. The official remote desktop client for the KDE Plasma desktop environment.
+• Thincast Remote Desktop Client. A commercial, cross-platform RDP client built directly on top of the FreeRDP library.
+• Vinagre. A legacy remote desktop viewer for GNOME.
+• Apache Guacamole. A clientless remote desktop gateway that streams RDP, VNC, and SSH sessions to a web browser, relying on libfreerdp to translate RDP traffic.
+• Omnissa Horizon Client (formerly VMware Horizon). Uses FreeRDP on Linux to establish RDP connections to virtual desktops and published applications.
+• Royal TSX / Royal Apps. Uses community-maintained FreeRDP plugins to power RDP connections on non-Windows platforms.
+• Weston (and WSLg). The reference Wayland compositor uses FreeRDP in its rdp-backend to render Linux GUI apps over RDP—most notably powering Windows Subsystem for Linux GUI (WSLg).
+• LightDM. Supports remote RDP login sessions using the lightdm-remote-session-freerdp module.
+
 ---
 
 ## Why This Project Exists
 I like to run my Raspberry Pi 5 over RDP. It is smoother and quicker than the Rasp-connect option. 
-As a Firefox user i want to run all af my Firefox instances (Windows/Ubuntu/IOS/Android) nice and kind of the same.
-But running Firefox on a Raspberry Pi 5 wasn't nice at all.
+As a Firefox user i want to run all of my Firefox instances (Windows/Ubuntu/IOS/Android) nice and kind of the same.
+But running Firefox on a Raspberry Pi 5 over RDP on a 4 K screen wasn't nice at all.
 
 Running Firefox on a Raspberry Pi 5 over RDP on a 4K display presents two major hurdles:
 1. **Display Corruption:** Hardware acceleration conflicts with virtual RDP framebuffers, resulting in blank or scrambled browser windows.
-2. **Unbalanced UI Scaling:** Setting `layout.css.devPixelsPerPx` to `2.0` makes web content crisp and readable at 4K, but blows up toolbars, tabs, context menus, hamburger fly-outs, tooltips, and New Tab shortcuts to oversized proportions.
+2. **Unbalanced UI Scaling:** Setting `layout.css.devPixelsPerPx` to `2.0` makes web content crisp and readable at 4K, but blows up toolbars, tabs, context menus, hamburger fly-outs, tooltips, and New Tab shortcuts to over- or undersized proportions.
 
 This repository provides a complete setup guide alongside **`firefox_ui_tuner.py`**, a local web interface that lets you fine-tune individual Firefox UI elements via sliders and automatically updates `userChrome.css` and `userContent.css`.
+
+**It is easy to setup and use, run it once whenever you want to change your Firefox UI.**
 
 ---
 
@@ -97,3 +111,5 @@ The tuner automatically manages two stylesheet files inside your Firefox profile
 
 * **Concept, Testing & Hardware Verification:** Developed and tested on Raspberry Pi 5 (4K FreeRDP environment) by **RneeJ**.
 * **Code Generation, CSS Architecture & Documentation:** Created with **Gemini (Google AI)** — collaborative troubleshooting, Python web tuner backend, and Firefox XUL/Shadow-DOM stylesheet engineering.
+
+* This tool is probably not complete but it works great !
