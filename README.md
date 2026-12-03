@@ -3,6 +3,7 @@
 A lightweight, web-based Python utility and CSS customization setup designed to fix Firefox display corruption and UI scaling issues when running a **Raspberry Pi 5** at **4K resolution (3840x2160)** over **FreeRDP / xrdp**.
 
 This would probably also adres Firefox display issues on : 
+- Other screen resolutions as well.
 - Remmina. A popular multiprotocol remote desktop client for Linux that uses libfreerdp via its RDP plugin.
 - GNOME Connections. The default, lightweight remote desktop app for the GNOME desktop environment.
 - KRDC. The official remote desktop client for the KDE Plasma desktop environment.
@@ -50,7 +51,7 @@ echo 'user_pref("layers.acceleration.disabled", true);' >> ~/.mozilla/firefox/*.
 ### 3. Enable Custom Stylesheets & 200% Page Scaling
 1. Launch Firefox and navigate to `about:config`.
 2. Accept the risk warning and configure the following two preferences:
-   * **`layout.css.devPixelsPerPx`**: Set to **`2.0`** (scales web pages cleanly for 4K).
+   * **`layout.css.devPixelsPerPx`**: Set to **`2.0`** (scales web pages cleanly for 4K). For other screen resolutions change down or up in steps of 0,3 - 0,5.
    * **`toolkit.legacyUserProfileCustomizations.stylesheets`**: Set to **`true`** (allows `userChrome.css` and `userContent.css` overrides).
 
 ### 4. Recommended FreeRDP Launch Command
@@ -112,7 +113,7 @@ The tuner automatically manages two stylesheet files inside your Firefox profile
 
 ## Credits
 
-* **Concept, Testing & Hardware Verification & Documentation:** Developed and tested on Raspberry Pi 5 (4K FreeRDP environment) by **RneeJ**.
+* **Concept, Testing, Hardware Verification & Documentation:** Developed and tested on Raspberry Pi 5 (4K FreeRDP environment) by **RneeJ**.
 * **Code Generation, CSS Architecture & Documentation:** Created with **Gemini (Google AI)** — collaborative troubleshooting, Python web tuner backend, and Firefox XUL/Shadow-DOM stylesheet engineering.
 
 This tool is probably not complete....
